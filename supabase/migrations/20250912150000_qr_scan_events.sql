@@ -46,3 +46,5 @@ create policy "tenant admin read qr scans"
   for select
   to authenticated
   using (public.is_tenant_admin (tenant_id));
+
+grant select on table public.qr_scan_events to authenticated;

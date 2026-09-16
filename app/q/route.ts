@@ -1,13 +1,18 @@
 import { NextResponse } from "next/server";
+import { recordBoninQrScan } from "@/lib/qr/record-bonin-scan";
+import { attachMenuScanCookie } from "@/lib/qr/menu-scan-cookie";
 import { getSupabaseServerClient } from "@/lib/supabase/server";
 
 /** QR kod bu adrese gelir; tarama kaydedilir ve menüye yönlendirilir. */
 export async function GET(request: Request) {
   const supabase = getSupabaseServerClient();
   if (supabase) {
-    await supabase.rpc("record_qr_scan", { p_slug: "bonin" });
+    await recordBoninQrScan(supabase);
+  } else {
+    console.error("[qr] Supabase client not configured");
   }
 
   const url = new URL("/", request.url);
-  return NextResponse.redirect(url, 302);
+  const response = NextResponse.redirect(url, 302);
+  return attachMenuScanCookie(response);
 }

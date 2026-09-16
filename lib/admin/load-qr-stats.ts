@@ -20,31 +20,46 @@ export type QrStatsSummary = {
   monthly: QrMonthRow[];
 };
 
+const TZ = "Europe/Istanbul";
+
 const trMonth = new Intl.DateTimeFormat("tr-TR", {
   month: "long",
   year: "numeric",
+  timeZone: TZ,
 });
 
-function startOfMonth(d: Date) {
-  return new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), 1));
+const trDayKey = new Intl.DateTimeFormat("en-CA", {
+  timeZone: TZ,
+  year: "numeric",
+  month: "2-digit",
+  day: "2-digit",
+});
+
+function istanbulNowParts() {
+  const parts = trDayKey.formatToParts(new Date());
+  const y = parts.find((p) => p.type === "year")!.value;
+  const m = parts.find((p) => p.type === "month")!.value;
+  const d = parts.find((p) => p.type === "day")!.value;
+  return { todayKey: `${y}-${m}-${d}`, monthKey: `${y}-${m}` };
 }
 
-function addMonths(d: Date, delta: number) {
-  return new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + delta, 1));
+function toDayKeyInIstanbul(iso: string) {
+  return trDayKey.format(new Date(iso));
 }
 
-function toDayKey(iso: string) {
-  return iso.slice(0, 10);
+function monthKeyFromIso(iso: string) {
+  return toDayKeyInIstanbul(iso).slice(0, 7);
 }
 
 export async function loadQrStats(
   supabase: SupabaseClient,
   tenantId: string,
 ): Promise<QrStatsSummary> {
-  const now = new Date();
-  const thisMonthStart = startOfMonth(now);
-  const lastMonthStart = addMonths(thisMonthStart, -1);
-  const twelveMonthsStart = addMonths(thisMonthStart, -11);
+  const { todayKey, monthKey: thisMonthKey } = istanbulNowParts();
+  const [ty, tm] = thisMonthKey.split("-").map(Number);
+  const lastMonthDate = new Date(Date.UTC(ty, tm - 2, 1));
+  const lastMonthKey = `${lastMonthDate.getUTCFullYear()}-${String(lastMonthDate.getUTCMonth() + 1).padStart(2, "0")}`;
+  const twelveMonthsStart = new Date(Date.UTC(ty, tm - 13, 1));
 
   const { data: rows, error } = await supabase
     .from("qr_scan_events")
@@ -67,9 +82,6 @@ export async function loadQrStats(
   }
 
   const events = rows ?? [];
-  const todayKey = toDayKey(now.toISOString());
-  const thisMonthKey = `${thisMonthStart.getUTCFullYear()}-${String(thisMonthStart.getUTCMonth() + 1).padStart(2, "0")}`;
-  const lastMonthKey = `${lastMonthStart.getUTCFullYear()}-${String(lastMonthStart.getUTCMonth() + 1).padStart(2, "0")}`;
 
   let today = 0;
   let thisMonth = 0;
@@ -79,8 +91,8 @@ export async function loadQrStats(
   const monthlyMap = new Map<string, number>();
 
   for (const row of events) {
-    const day = toDayKey(row.scanned_at);
-    const month = day.slice(0, 7);
+    const day = toDayKeyInIstanbul(row.scanned_at);
+    const month = monthKeyFromIso(row.scanned_at);
 
     if (day === todayKey) today += 1;
     if (month === thisMonthKey) {

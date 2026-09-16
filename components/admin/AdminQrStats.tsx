@@ -18,13 +18,17 @@ export default function AdminQrStats({ stats }: { stats: QrStatsSummary }) {
     <div className="space-y-6">
       <div>
         <p className="text-sm text-ink/65">
-          Sadece{" "}
-          <span className="font-semibold text-ink">QR kod linki</span> (
-          <code className="rounded bg-white px-1.5 py-0.5 text-xs">/q</code>) ile
-          gelen açılışlar sayılır. Ay sonu faturalama için aylık toplamlara bakın.
+          Sayılan açılışlar:{" "}
+          <code className="rounded bg-white px-1.5 py-0.5 text-xs">/q</code> veya{" "}
+          <code className="rounded bg-white px-1.5 py-0.5 text-xs">/qr</code>{" "}
+          (sonra menüye yönlendirilir) ve QR’da{" "}
+          <span className="font-semibold text-ink">doğrudan ana sayfa</span> (
+          <code className="rounded bg-white px-1.5 py-0.5 text-xs">bonin.tr</code>
+          ) linki. Google/Instagram tıklaması sayılmaz.
         </p>
         <p className="mt-2 text-xs text-ink/50">
-          Her tarama = bir açılış (aynı kişi tekrar okutursa tekrar sayılır).
+          Aynı cihazda 30 dakikada en fazla bir kez sayılır. En net ölçüm için QR
+          adresi: <strong>www.bonin.tr/q</strong>
         </p>
       </div>
 
