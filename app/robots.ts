@@ -3,14 +3,16 @@ import { getSiteUrl } from "@/lib/site";
 
 export default function robots(): MetadataRoute.Robots {
   const base = getSiteUrl();
+  const origin = base.replace(/\/$/, "");
   return {
     rules: [
       {
         userAgent: "*",
-        allow: ["/", "/menu/"],
-        disallow: ["/admin/"],
+        allow: "/",
+        disallow: ["/admin/", "/q", "/qr"],
       },
     ],
-    sitemap: `${base}/sitemap.xml`,
+    sitemap: `${origin}/sitemap.xml`,
+    host: origin,
   };
 }

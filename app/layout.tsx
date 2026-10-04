@@ -16,14 +16,27 @@ const sans = Outfit({
   display: "swap",
 });
 
+const siteUrl = getSiteUrl();
+
 export const metadata: Metadata = {
-  metadataBase: new URL(getSiteUrl()),
+  metadataBase: new URL(siteUrl),
   applicationName: "BONİN Menü",
   title: {
-    default: "BONİN · Menü",
-    template: "%s · BONİN",
+    default: "BONİN Bakery & Eatery · Dijital Menü | Denizli Pamukkale",
+    template: "%s",
   },
-  description: "BONİN Bakery & Eatery · Günün en güzel anı",
+  description:
+    "Denizli Pamukkale Kınıklı BONİN Bakery & Eatery dijital menüsü. Tatlı, pizza, sandviç ve daha fazlası.",
+  alternates: {
+    canonical: `${siteUrl.replace(/\/$/, "")}/`,
+  },
+  robots: {
+    index: true,
+    follow: true,
+  },
+  ...(process.env.GOOGLE_SITE_VERIFICATION
+    ? { verification: { google: process.env.GOOGLE_SITE_VERIFICATION } }
+    : {}),
   appleWebApp: {
     capable: true,
     title: "BONİN Menü",

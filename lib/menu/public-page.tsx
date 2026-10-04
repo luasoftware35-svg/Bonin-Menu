@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { MenuView } from "@/components/menu/MenuView";
+import { RestaurantJsonLd } from "@/components/seo/RestaurantJsonLd";
 import { getMenuBySlug } from "@/lib/menu";
-
-function menuDescription(menu: NonNullable<Awaited<ReturnType<typeof getMenuBySlug>>>) {
-  const parts = [menu.tenant.slogan, menu.tenant.tagline].filter(Boolean);
-  return parts.join(" · ");
-}
+import {
+  buildMenuSeoCopy,
+  canonicalUrl,
+} from "@/lib/seo/menu-seo";
 
 type MenuMetadataOptions = {
   /** Open Graph / canonical path (e.g. `/` or `/menu/bonin`). */
@@ -23,16 +23,23 @@ export async function buildMenuMetadata(
     return { title: "Menü bulunamadı" };
   }
 
-  const title = `${menu.tenant.name} · Menü`;
-  const description = menuDescription(menu);
+  const { title, description, keywords } = buildMenuSeoCopy(menu);
+  const canonical = canonicalUrl(canonicalPath);
 
   return {
     title,
     description,
+    keywords,
+    alternates: { canonical },
+    robots: {
+      index: true,
+      follow: true,
+      googleBot: { index: true, follow: true },
+    },
     openGraph: {
       title,
       description,
-      url: canonicalPath,
+      url: canonical,
       siteName: menu.tenant.name,
       locale: "tr_TR",
       type: "website",
@@ -50,5 +57,10 @@ export async function PublicMenuPage({ slug }: { slug: string }) {
 
   if (!menu) notFound();
 
-  return <MenuView menu={menu} />;
+  return (
+    <>
+      <RestaurantJsonLd menu={menu} />
+      <MenuView menu={menu} />
+    </>
+  );
 }
