@@ -25,6 +25,7 @@ export type Product = {
   portionNote: string | null;
   ingredientsNote: string | null;
   isAvailable: boolean;
+  isNew?: boolean;
 };
 
 export type Category = {

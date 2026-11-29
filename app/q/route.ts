@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { recordBoninQrScan } from "@/lib/qr/record-bonin-scan";
-import { attachMenuScanCookie } from "@/lib/qr/menu-scan-cookie";
+import { attachMenuScanCookie, attachQrEntryCookie } from "@/lib/qr/menu-scan-cookie";
 import { getSupabaseServerClient } from "@/lib/supabase/server";
 
 /** QR kod bu adrese gelir; tarama kaydedilir ve menüye yönlendirilir. */
@@ -14,5 +14,6 @@ export async function GET(request: Request) {
 
   const url = new URL("/", request.url);
   const response = NextResponse.redirect(url, 302);
-  return attachMenuScanCookie(response);
+  attachMenuScanCookie(response);
+  return attachQrEntryCookie(response);
 }

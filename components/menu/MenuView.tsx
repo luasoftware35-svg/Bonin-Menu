@@ -8,6 +8,7 @@ import { EmptySearchState } from "@/components/menu/EmptySearchState";
 import { FeaturedCarousel } from "@/components/menu/FeaturedCarousel";
 import { MenuFooter } from "@/components/menu/MenuFooter";
 import { GenuaPartner } from "@/components/menu/GenuaPartner";
+import { HolidayQrWelcome } from "@/components/menu/HolidayQrWelcome";
 import { MenuHero } from "@/components/menu/MenuHero";
 import { MenuSearch } from "@/components/menu/MenuSearch";
 import { ProductCard } from "@/components/menu/ProductCard";
@@ -15,8 +16,8 @@ import { ProductSheet } from "@/components/menu/ProductSheet";
 import { getDailyFeaturedProducts } from "@/lib/featured";
 import { categorySlideVariants } from "@/lib/motion";
 import { normalizeSearchQuery, searchMenuProducts } from "@/lib/search";
-import { useIsMobile } from "@/lib/useIsMobile";
 import { useScrollCompact } from "@/lib/useScrollCompact";
+import type { ChristmasUiLabels } from "@/lib/season/christmas-ui";
 import type { MenuData, Product } from "@/lib/types";
 
 const gridVariants = {
@@ -26,7 +27,17 @@ const gridVariants = {
   },
 };
 
-export function MenuView({ menu }: { menu: MenuData }) {
+export function MenuView({
+  menu,
+  holidayWelcome = false,
+  christmasMode = false,
+  christmasUi,
+}: {
+  menu: MenuData;
+  holidayWelcome?: boolean;
+  christmasMode?: boolean;
+  christmasUi?: ChristmasUiLabels;
+}) {
   const categories = menu.categories.filter(
     (category) => category.products.length > 0,
   );
@@ -39,8 +50,8 @@ export function MenuView({ menu }: { menu: MenuData }) {
   const [searchQuery, setSearchQuery] = useState("");
   const directionRef = useRef(0);
   const { progress: scrollProgress, compact } = useScrollCompact();
-  const isMobile = useIsMobile();
-  const enableSharedPhoto = !isMobile;
+  /** layoutId geçişi bazen görseli tüm ekrana taşıyor. */
+  const enableSharedPhoto = false;
 
   const navItems = useMemo(
     () =>
@@ -98,20 +109,34 @@ export function MenuView({ menu }: { menu: MenuData }) {
 
   return (
     <LayoutGroup id="bonin-menu">
-      <div className="menu-canvas">
+      <div
+        className={
+          christmasMode ? "menu-canvas menu-canvas--holiday" : "menu-canvas"
+        }
+      >
         <CompactHeader tenant={menu.tenant} visible={compact} />
-        <div className="mx-auto min-h-dvh w-full max-w-menu pb-[max(1rem,env(safe-area-inset-bottom))]">
+        <div className="relative z-[2] mx-auto min-h-dvh w-full max-w-menu pb-[max(1rem,env(safe-area-inset-bottom))]">
           <MenuHero
             tenant={menu.tenant}
             ticker={categories.map((category) => category.name)}
             scrollProgress={scrollProgress}
+            christmasMode={christmasMode}
+            christmasEyebrow={christmasUi?.heroEyebrow}
           />
+          {holidayWelcome ? (
+            <div className="-mt-1 mb-1">
+              <HolidayQrWelcome />
+            </div>
+          ) : null}
           {dailyFeatured.length > 0 && !isSearching ? (
             <FeaturedCarousel
               items={dailyFeatured}
               currency={menu.tenant.currency}
               locale={menu.tenant.locale}
               onOpen={(product) => openProduct(product, "featured")}
+              christmasMode={christmasMode}
+              sectionTitle={christmasUi?.featuredTitle}
+              badgeLabel={christmasUi?.featuredBadge}
             />
           ) : null}
           <CategoryNav

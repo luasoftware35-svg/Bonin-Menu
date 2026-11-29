@@ -65,6 +65,69 @@ body {
     #f5eee4;
 }
 
+.menu-canvas--holiday {
+  background:
+    radial-gradient(640px 320px at 50% -8%, rgba(160, 79, 23, 0.12), transparent 58%),
+    radial-gradient(900px 420px at 10% -10%, rgba(160, 79, 23, 0.18), transparent 55%),
+    radial-gradient(700px 380px at 110% 8%, rgba(210, 129, 65, 0.16), transparent 50%),
+    radial-gradient(600px 500px at 50% 110%, rgba(160, 79, 23, 0.1), transparent 45%),
+    #f5eee4;
+}
+
+.holiday-qr-ribbon {
+  background: rgb(255 255 255 / 0.92);
+  box-shadow: 0 8px 24px -16px rgba(59, 36, 22, 0.35);
+  border: 1px solid rgb(160 79 23 / 0.12);
+  box-decoration-break: clone;
+  background-image: linear-gradient(
+    90deg,
+    rgb(176 58 58 / 0.08),
+    rgb(245 238 228 / 0.95) 40%,
+    rgb(61 118 90 / 0.08)
+  );
+}
+
+.featured-card--winter {
+  box-shadow: 0 14px 36px -22px rgba(59, 36, 22, 0.42) !important;
+  background-image: linear-gradient(
+    180deg,
+    rgb(176 58 58 / 0.06) 0,
+    transparent 12px
+  );
+}
+
+.featured-badge--winter {
+  background: linear-gradient(
+    90deg,
+    rgb(176 58 58 / 0.12),
+    rgb(160 79 23 / 0.1),
+    rgb(61 118 90 / 0.1)
+  ) !important;
+}
+
+@keyframes holiday-drift {
+  0% {
+    transform: translateY(-8%) translateX(0);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.35;
+  }
+  100% {
+    transform: translateY(110%) translateX(6px);
+    opacity: 0;
+  }
+}
+
+.holiday-snow {
+  background-image:
+    radial-gradient(2px 2px at 20% 18%, rgba(255, 255, 255, 0.95), transparent),
+    radial-gradient(1.5px 1.5px at 62% 32%, rgba(255, 232, 180, 0.85), transparent),
+    radial-gradient(2px 2px at 84% 12%, rgba(255, 255, 255, 0.9), transparent),
+    radial-gradient(1px 1px at 38% 8%, rgba(200, 240, 220, 0.75), transparent);
+  animation: holiday-drift 7s linear infinite;
+}
+
 .menu-canvas::before {
   content: "";
   pointer-events: none;

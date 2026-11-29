@@ -49,6 +49,7 @@ export function ProductCard({
       : null;
   const photoLayoutId =
     sharedPhoto && !reduced ? productPhotoLayoutId(product.id) : undefined;
+  const isNew = Boolean(product.isNew);
 
   return (
     <motion.button
@@ -61,7 +62,9 @@ export function ProductCard({
       onClick={() => onOpen(product)}
       whileTap={reduced ? undefined : { scale: 0.99 }}
       transition={{ duration: 0.1 }}
-      className="group overflow-hidden rounded-[1.25rem] bg-white text-left shadow-[0_14px_36px_-22px_rgba(59,36,22,0.5)] ring-1 ring-black/5 transition-[box-shadow,transform] duration-150 hover:-translate-y-0.5 hover:shadow-[0_18px_40px_-20px_rgba(59,36,22,0.55)] active:scale-[0.99]"
+      className={`group overflow-hidden rounded-[1.25rem] bg-white text-left shadow-[0_14px_36px_-22px_rgba(59,36,22,0.5)] ring-1 ring-black/5 transition-[box-shadow,transform] duration-150 hover:-translate-y-0.5 hover:shadow-[0_18px_40px_-20px_rgba(59,36,22,0.55)] active:scale-[0.99] ${
+        isNew ? "ring-kraft/25" : ""
+      }`}
     >
       <span
         className={`relative block aspect-square w-full overflow-hidden ${PHOTO_WELL}`}
@@ -93,6 +96,11 @@ export function ProductCard({
             {product.name.slice(0, 1)}
           </span>
         )}
+        {isNew ? (
+          <span className="absolute left-2 top-2 z-10 rounded-full bg-kraft px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-cream shadow-sm ring-1 ring-white/40">
+            Yeni ürün
+          </span>
+        ) : null}
       </span>
       <span className="flex items-start justify-between gap-2 px-2.5 py-2.5 sm:px-3 sm:py-3">
         <span className="min-w-0">

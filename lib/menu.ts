@@ -90,6 +90,7 @@ export async function getMenuBySlug(slug: string): Promise<MenuData | null> {
       portionNote: row.portion_note ?? seedMeta?.portionNote ?? null,
       ingredientsNote: translation?.ingredients_note ?? null,
       isAvailable: row.is_available,
+      isNew: seedMeta?.isNew ?? false,
     };
     const list = productsByCategory.get(row.category_id) ?? [];
     list.push(product);

@@ -1,8 +1,15 @@
 import type { Metadata } from "next";
+import { cookies } from "next/headers";
 import { notFound } from "next/navigation";
 import { MenuView } from "@/components/menu/MenuView";
 import { RestaurantJsonLd } from "@/components/seo/RestaurantJsonLd";
 import { getMenuBySlug } from "@/lib/menu";
+import { QR_ENTRY_COOKIE } from "@/lib/qr/menu-scan-cookie";
+import { christmasUi } from "@/lib/season/christmas-ui";
+import {
+  isHolidaySeasonActive,
+  shouldShowHolidayWelcome,
+} from "@/lib/season/holiday";
 import {
   buildMenuSeoCopy,
   canonicalUrl,
@@ -57,10 +64,20 @@ export async function PublicMenuPage({ slug }: { slug: string }) {
 
   if (!menu) notFound();
 
+  const cookieStore = await cookies();
+  const fromQrEntry = Boolean(cookieStore.get(QR_ENTRY_COOKIE)?.value);
+  const holidayWelcome = shouldShowHolidayWelcome(fromQrEntry);
+  const christmasMode = isHolidaySeasonActive();
+
   return (
     <>
       <RestaurantJsonLd menu={menu} />
-      <MenuView menu={menu} />
+      <MenuView
+        menu={menu}
+        holidayWelcome={holidayWelcome}
+        christmasMode={christmasMode}
+        christmasUi={christmasMode ? christmasUi : undefined}
+      />
     </>
   );
 }

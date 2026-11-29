@@ -1,6 +1,6 @@
 import { boninMenu } from "@/lib/seed/bonin";
 
-type SeedMeta = { energyKcal: number; portionNote: string };
+type SeedMeta = { energyKcal: number; portionNote: string; isNew: boolean };
 
 const byName = new Map<string, SeedMeta>();
 
@@ -9,6 +9,7 @@ for (const category of boninMenu.categories) {
     byName.set(product.name.trim().toLocaleLowerCase("tr"), {
       energyKcal: product.energyKcal ?? 0,
       portionNote: product.portionNote ?? "porsiyon",
+      isNew: Boolean(product.isNew),
     });
   }
 }

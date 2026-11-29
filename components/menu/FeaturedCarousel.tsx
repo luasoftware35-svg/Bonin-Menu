@@ -14,6 +14,9 @@ type FeaturedCarouselProps = {
   currency: string;
   locale: string;
   onOpen: (product: Product) => void;
+  christmasMode?: boolean;
+  sectionTitle?: string;
+  badgeLabel?: string;
 };
 
 const ROTATE_MS = 4000;
@@ -23,6 +26,9 @@ export function FeaturedCarousel({
   currency,
   locale,
   onOpen,
+  christmasMode = false,
+  sectionTitle = "Günün önerileri",
+  badgeLabel = "Öneri",
 }: FeaturedCarouselProps) {
   const reduced = useReducedMotion();
   const [index, setIndex] = useState(0);
@@ -49,7 +55,7 @@ export function FeaturedCarousel({
   return (
     <motion.section
       className="px-3 pt-1 sm:px-4"
-      aria-label="Günün önerileri"
+      aria-label={sectionTitle}
       aria-live="polite"
       {...fadeUp(!!reduced, 0.18)}
       onMouseEnter={() => setPaused(true)}
@@ -57,7 +63,7 @@ export function FeaturedCarousel({
     >
       <div className="mb-2.5 flex items-center justify-between px-0.5">
         <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-cocoa">
-          Günün önerileri
+          {sectionTitle}
         </p>
         {items.length > 1 ? (
           <p className="text-[10px] tabular-nums text-mute">
@@ -76,7 +82,7 @@ export function FeaturedCarousel({
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
-            className="col-start-1 row-start-1 flex w-full items-center gap-3 overflow-hidden rounded-[1.25rem] bg-white p-2.5 text-left ring-1 ring-black/5 transition-transform duration-150 active:scale-[0.99] sm:gap-3.5 sm:p-3"
+            className={`col-start-1 row-start-1 flex w-full items-center gap-3 overflow-hidden rounded-[1.25rem] bg-white p-2.5 text-left ring-1 ring-black/5 transition-transform duration-150 active:scale-[0.99] sm:gap-3.5 sm:p-3${christmasMode ? " featured-card--winter" : ""}`}
             style={{
               boxShadow: "0 14px 36px -22px rgba(59,36,22,0.42)",
             }}
@@ -95,8 +101,10 @@ export function FeaturedCarousel({
             </span>
 
             <span className="min-w-0 flex-1 text-left">
-              <span className="inline-flex rounded-full bg-cocoa/10 px-2 py-0.5 text-[9px] font-bold uppercase tracking-[0.12em] text-cocoa">
-                Öneri
+              <span
+                className={`inline-flex rounded-full bg-cocoa/10 px-2 py-0.5 text-[9px] font-bold uppercase tracking-[0.12em] text-cocoa${christmasMode ? " featured-badge--winter" : ""}`}
+              >
+                {badgeLabel}
               </span>
               <span className="mt-1.5 block truncate text-[14px] font-semibold leading-snug text-ink">
                 {current.product.name}

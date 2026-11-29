@@ -8,8 +8,21 @@ export function hasRecentMenuScanCookie(request: NextRequest) {
   return Boolean(request.cookies.get(MENU_SCAN_COOKIE)?.value);
 }
 
+export const QR_ENTRY_COOKIE = "bonin_qr_entry";
+
 export function attachMenuScanCookie(response: NextResponse) {
   response.cookies.set(MENU_SCAN_COOKIE, "1", {
+    maxAge: MENU_SCAN_COOKIE_MAX_AGE,
+    httpOnly: true,
+    sameSite: "lax",
+    path: "/",
+  });
+  return response;
+}
+
+/** Sadece /q ve /qr — yılbaşı bandı için (doğrudan URL sayımı değil). */
+export function attachQrEntryCookie(response: NextResponse) {
+  response.cookies.set(QR_ENTRY_COOKIE, "1", {
     maxAge: MENU_SCAN_COOKIE_MAX_AGE,
     httpOnly: true,
     sameSite: "lax",

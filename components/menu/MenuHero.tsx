@@ -10,12 +10,16 @@ type MenuHeroProps = {
   tenant: Tenant;
   ticker?: string[];
   scrollProgress?: number;
+  christmasMode?: boolean;
+  christmasEyebrow?: string;
 };
 
 export function MenuHero({
   tenant,
   ticker = [],
   scrollProgress = 0,
+  christmasMode = false,
+  christmasEyebrow,
 }: MenuHeroProps) {
   const reduced = useReducedMotion();
   const tickerItems = ticker.length > 0 ? [...ticker, ...ticker] : [];
@@ -53,6 +57,21 @@ export function MenuHero({
           {...fadeUp(!!reduced, 0.08)}
         >
           {tenant.tagline}
+        </motion.p>
+      ) : null}
+      {christmasMode && christmasEyebrow ? (
+        <motion.p
+          className="mt-2.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-cocoa/85"
+          style={{ opacity: 1 - scrollProgress * 0.4 }}
+          {...fadeUp(!!reduced, 0.12)}
+        >
+          <span className="text-[#9a4a42]/90" aria-hidden>
+            ✦
+          </span>{" "}
+          {christmasEyebrow}{" "}
+          <span className="text-[#3d6b54]/90" aria-hidden>
+            ✦
+          </span>
         </motion.p>
       ) : null}
       {tenant.slogan ? (

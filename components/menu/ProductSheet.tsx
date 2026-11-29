@@ -74,7 +74,7 @@ export function ProductSheet({
             className="relative max-h-[92dvh] w-full max-w-menu overflow-y-auto overscroll-contain rounded-t-[1.75rem] bg-cream pb-[max(1.5rem,env(safe-area-inset-bottom))] shadow-2xl sm:max-h-[90dvh] sm:rounded-[1.75rem]"
           >
             <div
-              className={`relative aspect-square max-h-[42vh] w-full overflow-hidden ${PHOTO_WELL} sm:max-h-[46vh]`}
+              className={`relative h-[min(42dvh,28rem)] w-full shrink-0 overflow-hidden sm:h-[min(46dvh,30rem)] ${PHOTO_WELL}`}
             >
               {product.imageUrl ? (
                 useSharedPhoto ? (

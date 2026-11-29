@@ -60,6 +60,16 @@ const PHOTO: Record<string, string> = {
   "Mısır Ekmekli Sandviç": "/menu/misir-ekmekli-sandvic.png",
   "Ciabatta Sandviç": "/menu/ciabatta-sandvic.png",
   "Üç Peynirli Sandviç": "/menu/uc-peynirli-sandvic.png",
+  Citoles: "/menu/citoles.png",
+  "Klasik Kruvasan": "/menu/klasik-kruvasan.png",
+  Mivora: "/menu/mivora.png",
+  "Mivora Beyaz": "/menu/mivora-beyaz.png",
+  "Chocolatte Pera": "/menu/chocolatte-pera.png",
+  Prenses: "/menu/prenses.png",
+  "Danish Kruvasan": "/menu/danish-kruvasan.png",
+  "Fıstıklı Cookie": "/menu/fistikli-cookie.png",
+  "Küp Kruvasan": "/menu/kup-kruvasan.png",
+  "Puro Chocolatta": "/menu/puro-chocolatta.png",
 };
 
 function photoUrl(name: string) {
@@ -77,6 +87,7 @@ function item(
   kcal: number,
   portion: string,
   priceTl: number,
+  opts?: { isNew?: boolean },
 ): Product {
   n += 1;
   const slug = name
@@ -96,7 +107,19 @@ function item(
     portionNote: portion,
     ingredientsNote: ingredients,
     isAvailable: true,
+    isNew: opts?.isNew ?? false,
   };
+}
+
+function newProduct(
+  name: string,
+  ingredients: string,
+  allergens: string[],
+  kcal: number,
+  portion: string,
+  priceTl: number,
+) {
+  return item(name, ingredients, allergens, kcal, portion, priceTl, { isNew: true });
 }
 
 export const boninMenu: MenuData = {
@@ -123,24 +146,104 @@ export const boninMenu: MenuData = {
       products: [
         item("Çilekli Magnolya", "Magnolya kreması, çilek, bisküvi kırıntısı", ["G", "S"], 504, "porsiyon", 305),
         item("Oreo Magnolya", "Magnolya kreması, sünger kek, Oreo bisküvi", ["G", "S", "Y", "So*"], 788, "porsiyon", 305),
+        newProduct(
+          "Citoles",
+          "Çikolatalı kek tabanı, krema, çilek ve özel süsleme",
+          ["G", "S", "Y"],
+          480,
+          "adet",
+          450,
+        ),
         item("Profiterol", "Sünger kek, magnolya kreması, profiterol", ["G", "S", "Y"], 593, "porsiyon", 305),
         item("Lotus Magnolya", "Magnolya kreması, lotus kreması, lotus bisküvisi", ["G", "S"], 984, "porsiyon", 305),
+        newProduct(
+          "Klasik Kruvasan",
+          "Tereyağlı kruvasan, çikolata dolgu ve sos",
+          ["G", "S", "Y"],
+          520,
+          "adet",
+          195,
+        ),
         item("Fıstıklı Royal", "Süt, krema, bitter çikolata, yumurta, jelatin, antep fıstığı", ["S", "Y", "F", "J*"], 450, "porsiyon", 350),
         item("Meyvalı Royal", "Süt, krema, beyaz çikolata, yumurta, jelatin, badem", ["S", "Y", "F", "J*"], 450, "porsiyon", 315),
+        newProduct(
+          "Mivora",
+          "Bitter çikolata, krema, altın detaylı özel tasarım pasta",
+          ["G", "S", "Y"],
+          620,
+          "adet",
+          850,
+        ),
         item("Lotus Cheesecake", "Un, margarin, krema, labne, lotus kreması/kırıntısı", ["G", "S", "Y"], 600, "dilim", 320),
         item("Frambuaz Cheesecake", "Un, margarin, krema, labne, bisküvi kırıntısı, frambuaz dolgu", ["G", "S", "Y"], 750, "dilim", 320),
+        newProduct(
+          "Mivora Beyaz",
+          "Beyaz çikolata, krema, altın detaylı özel tasarım pasta",
+          ["G", "S", "Y"],
+          610,
+          "adet",
+          850,
+        ),
         item("American Cape", "Yumurta, bitter çikolata, ceviz, un", ["G", "S", "Y", "F"], 650, "porsiyon", 220),
         item("Rulo Sarma Çilekli", "Yumurta, un, pastacı kreması, çilek", ["G", "S", "Y"], 300, "dilim", 315),
+        newProduct(
+          "Chocolatte Pera",
+          "Espresso aromalı çikolata mousse, kakao ve bisküvi tabanı",
+          ["G", "S", "Y"],
+          540,
+          "adet",
+          420,
+        ),
         item("Brownie", "Tereyağı, bitter çikolata, yumurta, un", ["G", "S", "Y"], 1045, "porsiyon", 320),
         item("San Sebastian", "Labne, krema, süt, yumurta, un/nişasta", ["G", "S", "Y"], 710, "dilim", 350),
+        newProduct(
+          "Prenses",
+          "Krema, badem, orman meyvesi ve bisküvi tabanı",
+          ["G", "S", "Y", "F"],
+          490,
+          "dilim",
+          380,
+        ),
         item("Bonin Cookie", "Yumurta, toz fındık, un, çikolata damla", ["G", "S", "Y", "F"], 560, "porsiyon", 200),
         item("Meyveli Tart", "Un, yumurta, toz fındık, pastacı kreması, çilek", ["G", "S", "Y", "F"], 690, "adet", 310),
+        newProduct(
+          "Danish Kruvasan",
+          "Lamine hamur, krema dolgu, yaban mersini",
+          ["G", "S", "Y"],
+          430,
+          "adet",
+          210,
+        ),
         item("Kinder Cheesecake", "Süt, yumurta, jelatin, labne, sütlü çikolata", ["S", "Y", "J*"], 350, "dilim", 320),
         item("Limon Cheesecake", "Süt, yumurta, jelatin, labne, bisküvi kırıntısı, limon", ["G", "S", "Y", "J*"], 440, "dilim", 320),
+        newProduct(
+          "Fıstıklı Cookie",
+          "Antep fıstığı, çikolata ve cookie hamuru",
+          ["G", "S", "Y", "F"],
+          510,
+          "adet",
+          220,
+        ),
         item("Paris Prest", "Un, yumurta, pastacı kreması, antep fıstığı, çikolata", ["G", "S", "Y", "F"], 1050, "porsiyon", 300),
         item("Frambuaz", "Süt, krema, beyaz çikolata, yumurta, jelatin", ["S", "Y", "J*"], 550, "adet", 350),
+        newProduct(
+          "Küp Kruvasan",
+          "Küp kruvasan, çikolata kaplama, badem",
+          ["G", "S", "Y", "F"],
+          560,
+          "adet",
+          245,
+        ),
         item("Pistashio", "Süt, krema, beyaz çikolata, yumurta, jelatin, fıstık", ["S", "Y", "F", "J*"], 400, "adet", 350),
         item("Rasbary", "Süt, krema, bitter çikolata, yumurta, jelatin", ["S", "Y", "J*"], 750, "adet", 320),
+        newProduct(
+          "Puro Chocolatta",
+          "Bitter çikolata mousse, fındık taban, özel süsleme",
+          ["G", "S", "Y", "F"],
+          580,
+          "adet",
+          480,
+        ),
         item("Dubai Magnolya", "Magnolya kreması, çikolata, kadayıf, antep fıstığı", ["G", "S", "F"], 820, "porsiyon", 305),
         item("Tiramisu", "Mascarpone kreması, kahve, sünger kek, kakao", ["G", "S", "Y"], 610, "porsiyon", 305),
         item("Rafaello", "Beyaz çikolata, hindistan cevizi, badem", ["S", "F"], 420, "adet", 320),
