@@ -20,6 +20,15 @@ export function isHolidaySeasonActive(now = new Date()): boolean {
   return false;
 }
 
+/** Kar tanesi efekti: 1 Aralık – 6 Ocak. Aynı HOLIDAY_FORCE ile yerelde önizleme. */
+export function isSnowfallActive(now = new Date()): boolean {
+  if (process.env.NEXT_PUBLIC_HOLIDAY_FORCE === "1") return true;
+  const { month, day } = istanbulMonthDay(now);
+  if (month === 12) return true;
+  if (month === 1 && day <= 6) return true;
+  return false;
+}
+
 /** QR ile giren misafir: sezon + (QR cookie veya önizleme). */
 export function shouldShowHolidayWelcome(fromQrEntry: boolean): boolean {
   if (!isHolidaySeasonActive()) return false;

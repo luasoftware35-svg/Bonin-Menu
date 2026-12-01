@@ -10,6 +10,7 @@ import { MenuFooter } from "@/components/menu/MenuFooter";
 import { GenuaPartner } from "@/components/menu/GenuaPartner";
 import { HolidayQrWelcome } from "@/components/menu/HolidayQrWelcome";
 import { MenuHero } from "@/components/menu/MenuHero";
+import { MenuSnowfall } from "@/components/menu/MenuSnowfall";
 import { MenuSearch } from "@/components/menu/MenuSearch";
 import { ProductCard } from "@/components/menu/ProductCard";
 import { ProductSheet } from "@/components/menu/ProductSheet";
@@ -31,11 +32,13 @@ export function MenuView({
   menu,
   holidayWelcome = false,
   christmasMode = false,
+  snowfall = false,
   christmasUi,
 }: {
   menu: MenuData;
   holidayWelcome?: boolean;
   christmasMode?: boolean;
+  snowfall?: boolean;
   christmasUi?: ChristmasUiLabels;
 }) {
   const categories = menu.categories.filter(
@@ -114,6 +117,7 @@ export function MenuView({
           christmasMode ? "menu-canvas menu-canvas--holiday" : "menu-canvas"
         }
       >
+        {snowfall ? <MenuSnowfall /> : null}
         <CompactHeader tenant={menu.tenant} visible={compact} />
         <div className="relative z-[2] mx-auto min-h-dvh w-full max-w-menu pb-[max(1rem,env(safe-area-inset-bottom))]">
           <MenuHero

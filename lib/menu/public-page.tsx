@@ -8,6 +8,7 @@ import { QR_ENTRY_COOKIE } from "@/lib/qr/menu-scan-cookie";
 import { christmasUi } from "@/lib/season/christmas-ui";
 import {
   isHolidaySeasonActive,
+  isSnowfallActive,
   shouldShowHolidayWelcome,
 } from "@/lib/season/holiday";
 import {
@@ -68,6 +69,7 @@ export async function PublicMenuPage({ slug }: { slug: string }) {
   const fromQrEntry = Boolean(cookieStore.get(QR_ENTRY_COOKIE)?.value);
   const holidayWelcome = shouldShowHolidayWelcome(fromQrEntry);
   const christmasMode = isHolidaySeasonActive();
+  const snowfall = isSnowfallActive();
 
   return (
     <>
@@ -76,6 +78,7 @@ export async function PublicMenuPage({ slug }: { slug: string }) {
         menu={menu}
         holidayWelcome={holidayWelcome}
         christmasMode={christmasMode}
+        snowfall={snowfall}
         christmasUi={christmasMode ? christmasUi : undefined}
       />
     </>
