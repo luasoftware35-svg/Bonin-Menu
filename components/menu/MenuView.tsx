@@ -9,6 +9,7 @@ import { FeaturedCarousel } from "@/components/menu/FeaturedCarousel";
 import { MenuFooter } from "@/components/menu/MenuFooter";
 import { GenuaPartner } from "@/components/menu/GenuaPartner";
 import { HolidayQrWelcome } from "@/components/menu/HolidayQrWelcome";
+import { HolidaySantaIcon } from "@/components/menu/HolidaySantaIcon";
 import { MenuHero } from "@/components/menu/MenuHero";
 import { MenuSnowfall } from "@/components/menu/MenuSnowfall";
 import { MenuSearch } from "@/components/menu/MenuSearch";
@@ -255,6 +256,7 @@ export function MenuView({
           </main>
           <MenuFooter tenant={menu.tenant} />
           <GenuaPartner />
+          {snowfall ? <HolidaySantaIcon /> : null}
           <ProductSheet
             product={selected}
             currency={menu.tenant.currency}
