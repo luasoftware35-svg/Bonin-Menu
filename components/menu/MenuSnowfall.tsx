@@ -1,9 +1,10 @@
 "use client";
 
 import { useReducedMotion } from "framer-motion";
-import { useMemo, type CSSProperties } from "react";
+import { useEffect, useMemo, useState, type CSSProperties } from "react";
+import { createPortal } from "react-dom";
 
-const FLAKE_COUNT = 32;
+const FLAKE_COUNT = 44;
 
 type Flake = {
   id: number;
@@ -23,11 +24,11 @@ function buildFlakes(): Flake[] {
       id: i,
       left: (n * 37) % 100,
       delay: (n * 0.41) % 9,
-      duration: 11 + (n % 8) * 1.4,
-      size: 3 + (n % 4),
-      drift: (n % 2 === 0 ? 1 : -1) * (14 + (n % 22)),
-      opacity: 0.35 + (n % 5) * 0.1,
-      glyph: n % 7 === 0,
+      duration: 9 + (n % 8) * 1.1,
+      size: 4 + (n % 5),
+      drift: (n % 2 === 0 ? 1 : -1) * (18 + (n % 28)),
+      opacity: 0.55 + (n % 4) * 0.12,
+      glyph: n % 4 === 0,
     };
   });
 }
@@ -36,12 +37,17 @@ function buildFlakes(): Flake[] {
 export function MenuSnowfall() {
   const reduced = useReducedMotion();
   const flakes = useMemo(() => buildFlakes(), []);
+  const [mounted, setMounted] = useState(false);
 
-  if (reduced) return null;
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
-  return (
+  if (reduced || !mounted) return null;
+
+  const layer = (
     <div
-      className="menu-snowfall pointer-events-none fixed inset-0 z-[1] overflow-hidden"
+      className="menu-snowfall pointer-events-none fixed inset-0 z-[40] overflow-hidden"
       aria-hidden
     >
       {flakes.map((f) =>
@@ -54,7 +60,7 @@ export function MenuSnowfall() {
                 left: `${f.left}%`,
                 animationDelay: `${f.delay}s`,
                 animationDuration: `${f.duration}s`,
-                fontSize: `${f.size + 7}px`,
+                fontSize: `${f.size + 9}px`,
                 opacity: f.opacity,
                 "--snow-drift": `${f.drift}px`,
               } as CSSProperties
@@ -82,4 +88,6 @@ export function MenuSnowfall() {
       )}
     </div>
   );
+
+  return createPortal(layer, document.body);
 }
